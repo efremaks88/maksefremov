@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Максим Ефремов — Постпродакшн & Монтаж</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --bg-card: #141414;
+            --bg-hover: #1a1a1a;
+            --text: #ffffff;
+            --text-muted: #888888;
+            --accent: #e50914;
+            --accent-hover: #ff1a1a;
+            --accent-glow: rgba(229, 9, 20, 0.4);
+            --border: #2a2a2a;
+            --cyan: #00d4ff;
+            --amber: #ffaa00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* Noise overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Scanlines */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.1) 2px,
+                rgba(0, 0, 0, 0.1) 4px
+            );
+            opacity: 0.4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Grunge background texture */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 80% 20%, rgba(229, 9, 20, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 60%, rgba(255, 170, 0, 0.03) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        /* Monitor glow effects */
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            position: relative;
+        }
+
+        .hero-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-label::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(48px, 10vw, 100px);
+            line-height: 0.9;
+            letter-spacing: 2px;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        /* Glitch effect on name */
+        .hero h1::before,
+        .hero h1::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+
+        .hero h1:hover::before {
+            animation: glitch1 0.8s infinite;
+            color: var(--cyan);
+            opacity: 0.15;
+        }
+
+        .hero h1:hover::after {
+            animation: glitch2 0.8s infinite;
+            color: var(--accent);
+            opacity: 0.15;
+        }
+
+        @keyframes glitch1 {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-1px, 1px); }
+            96% { transform: translate(1px, -1px); }
+        }
+
+        @keyframes glitch2 {
+            0%, 88%, 100% { transform: translate(0); }
+            90% { transform: translate(1px, 1px); }
+            94% { transform: translate(-1px, -1px); }
+        }
+
+        .hero-description {
+            font-size: 18px;
+            max-width: 700px;
+            color: var(--text-muted);
+            margin-bottom: 48px;
+            line-height: 1.8;
+        }
+
+        .hero-description strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* Photo container */
+        .hero-photo {
+            position: relative;
+        }
+
+        .hero-photo-wrapper {
+            position: relative;
+            width: 280px;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .hero-photo-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(229, 9, 20, 0.1) 0%,
+                transparent 50%,
+                rgba(0, 212, 255, 0.05) 100%
+            );
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Monitor frame effect */
+        .hero-photo-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(
+                135deg,
+                var(--accent) 0%,
+                var(--border) 30%,
+                var(--border) 70%,
+                var(--cyan) 100%
+            );
+            z-index: -1;
+            border-radius: 6px;
+            opacity: 0.6;
+        }
+
+        .hero-photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(1.1);
+            transition: all 0.4s ease;
+        }
+
+        .hero-photo-wrapper:hover img {
+            filter: grayscale(0%) contrast(1);
+            transform: scale(1.02);
+        }
+
+        /* Glowing indicator lights */
+        .photo-indicators {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 6px;
+            z-index: 3;
+        }
+
+        .indicator {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: blink 3s ease-in-out infinite;
+        }
+
+        .indicator:nth-child(1) {
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        .indicator:nth-child(2) {
+            background: var(--amber);
+            box-shadow: 0 0 8px var(--amber);
+            animation-delay: 0.5s;
+        }
+
+        .indicator:nth-child(3) {
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
+            animation-delay: 1s;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { opacity: 1; }
+            95% { opacity: 0.3; }
+        }
+
+        .contacts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 16px;
+            padding: 12px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .contact-item:hover::before {
+            left: 100%;
+        }
+
+        .contact-item:hover {
+            background: var(--bg-hover);
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 20px rgba(229, 9, 20, 0.2);
+        }
+
+        .contact-item svg {
+            width: 18px;
+            height: 18px;
+            opacity: 0.7;
+        }
+
+        /* Skills */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 48px;
+        }
+
+        .skill-tag {
+            font-size: 13px;
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            color: var(--text);
+            box-shadow: 0 0 10px rgba(229, 9, 20, 0.15);
+        }
+
+        /* Section */
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .section-title::after {
+            content: '';
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--cyan));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-thumb {
+            position: relative;
+            padding-top: 56.25%;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .project-thumb img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover .project-thumb img {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .project-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .project-card:hover .project-play {
+            opacity: 1;
+        }
+
+        .project-play svg {
+            width: 24px;
+            height: 24px;
+            margin-left: 4px;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .project-channel {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .project-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        /* Compact list for shorts */
+        .projects-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .project-list-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-list-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .project-list-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .project-list-item:hover {
+            border-color: var(--accent);
+            background: var(--bg-hover);
+            transform: translateX(4px);
+        }
+
+        .project-list-item .icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.3);
+        }
+
+        .project-list-item .icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .project-list-item .text {
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 48px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-photo {
+                order: -1;
+                display: flex;
+                justify-content: center;
+            }
+
+            .hero-photo-wrapper {
+                width: 200px;
+                height: 250px;
+            }
+
+            .contacts {
+                justify-content: center;
+            }
+
+            .skills {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contacts {
+                flex-direction: column;
+            }
+
+            .contact-item {
+                justify-content: center;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-label">Постпродакшн & Монтаж</div>
+                    <h1 data-text="МАКСИМ ЕФРЕМОВ">МАКСИМ<br>ЕФРЕМОВ</h1>
+                    <p class="hero-description">
+                        <strong>15 лет в медиапроизводстве.</strong> Последние 5 лет — заместитель руководителя постпродакшна на флагманских проектах федеральных каналов. Управлял командой до 35 человек, координировал монтаж 3–4 проектов параллельно, обучил 50+ режиссёров монтажа.
+                        <br><br>
+                        Могу выстроить постпродакшн с нуля: от закупки оборудования и расчёта бюджетов до внедрения стандартов и сдачи готового продукта.
+                    </p>
+
+                    <div class="contacts">
+                        <a href="tel:+79264700308" class="contact-item">
+                            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            +7 926 470-03-08
+                        </a>
+                        <a href="mailto:efremaxmax@gmail.com" class="contact-item">
+                            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            efremaxmax@gmail.com
+                        </a>
+                        <a href="https://t.me/efremaxx" class="contact-item" target="_blank">
+                            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                            @efremaxx
+                        </a>
+                    </div>
+
+                    <div class="skills">
+                        <span class="skill-tag">Premiere Pro</span>
+                        <span class="skill-tag">DaVinci Resolve</span>
+                        <span class="skill-tag">After Effects</span>
+                        <span class="skill-tag">ComfyUI</span>
+                        <span class="skill-tag">Kling</span>
+                        <span class="skill-tag">Runway</span>
+                        <span class="skill-tag">Управление командой</span>
+                    </div>
+                </div>
+
+                <div class="hero-photo">
+                    <div class="hero-photo-wrapper">
+                        <img src="photo.jpg" alt="Максим Ефремов">
+                        <div class="photo-indicators">
+                            <div class="indicator"></div>
+                            <div class="indicator"></div>
+                            <div class="indicator"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TV Shows -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">ТВ-ПРОЕКТЫ</h2>
+                <p class="section-subtitle">Флагманские шоу федеральных каналов</p>
+            </div>
+            <div class="projects-grid">
+                <a href="https://www.youtube.com/watch?v=2GpW4SxroPA" target="_blank" class="project-link">
+                    <div class="project-card fade-in">
+                        <div class="project-thumb">
+                            <img src="https://img.youtube.com/vi/2GpW4SxroPA/maxresdefault.jpg" alt="Адский Шеф">
+                            <div class="project-play">
+                                <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Адский Шеф</div>
+                            <div class="project-channel">Пятница</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://rutube.ru/video/2c68b10cae946c8b66c959347f662fb2/" target="_blank" class="project-link">
+                    <div class="project-card fade-in">
+                        <div class="project-thumb">
+                            <img src="https://pic.rutubelist.ru/video/2c/68/2c68b10cae946c8b66c959347f662fb2.jpg" alt="Пацанки">
+                            <div class="project-play">
+                                <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Пацанки</div>
+                            <div class="project-channel">Пятница</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://rutube.ru/video/7c01264816d04948cdd1a3435c87e7a4/" target="_blank" class="project-link">
+                    <div class="project-card fade-in">
+                        <div class="project-thumb">
+                            <img src="https://pic.rutubelist.ru/video/7c/01/7c01264816d04948cdd1a3435c87e7a4.jpg" alt="Большие девочки">
+                            <div class="project-play">
+                                <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Большие девочки</div>
+                            <div class="project-channel">Пятница</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=6fpgcI0RKnM" target="_blank" class="project-link">
+                    <div class="project-card fade-in">
+                        <div class="project-thumb">
+                            <img src="https://img.youtube.com/vi/6fpgcI0RKnM/maxresdefault.jpg" alt="4 свадьбы">
+                            <div class="project-play">
+                                <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">4 свадьбы</div>
+                            <div class="project-channel">Пятница</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://na-nozhah.friday.ru/videos/s7/e11" target="_blank" class="project-link">
+                    <div class="project-card fade-in">
+                        <div class="project-thumb">
+                            <img src="https://img.youtube.com/vi/bvR1Wd3aBtE/maxresdefault.jpg" alt="На ножах">
+                            <div class="project-play">
+                                <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">На ножах</div>
+                            <div class="project-channel">Пятница</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=7Zg433uedZE" target="_blank" class="project-link">
+                    <div class="project-card fade-in">
+                        <div class="project-thumb">
+                            <img src="https://img.youtube.com/vi/7Zg433uedZE/maxresdefault.jpg" alt="Второй брак">
+                            <div class="project-play">
+                                <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Второй брак</div>
+                            <div class="project-channel">ТНТ — сериал</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo & Teasers - MOVED TO SECOND POSITION -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">ПРОМО & ТИЗЕРЫ</h2>
+                <p class="section-subtitle">ТВ-анонсы и рекламные ролики</p>
+            </div>
+            <div class="projects-list">
+                <a href="https://disk.yandex.ru/d/dHfZs69Ce03GZg" target="_blank" class="project-list-item">
+                    <div class="icon">
+                        <svg fill="white" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                    </div>
+                    <span class="text">Промо для Сбера — подборка</span>
+                </a>
+                <a href="https://disk.yandex.ru/i/VDceM8mgXehbtA" target="_blank" class="project-list-item">
+                    <div class="icon">
+                        <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <span class="text">ТВ-тизер #1</span>
+                </a>
+                <a href="https://disk.yandex.ru/i/s7u0uFagTClNeg" target="_blank" class="project-list-item">
+                    <div class="icon">
+                        <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <span class="text">ТВ-тизер #2</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trailers -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">ТРЕЙЛЕРЫ</h2>
+                <p class="section-subtitle">Кинотрейлеры и промо</p>
+            </div>
+            <div class="projects-grid">
+                <a href="https://disk.yandex.ru/i/Z_SHrrHMfiZPGw" target="_blank" class="project-link">
+                    <div class="project-card fade-in">
+                        <div class="project-thumb">
+                            <img src="https://avatars.mds.yandex.net/get-kinopoisk-image/4303601/f5cd7bfe-3510-4b8c-8f6b-3c0e05b1c0e7/600x900" alt="Казнь" style="object-position: top;">
+                            <div class="project-play">
+                                <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Казнь (2022)</div>
+                            <div class="project-channel">Ладо Кватания — детектив, триллер</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://disk.yandex.ru/i/-0UbZqxDpeNr_Q" target="_blank" class="project-link">
+                    <div class="project-card fade-in">
+                        <div class="project-thumb">
+                            <img src="https://avatars.mds.yandex.net/get-kinopoisk-image/6201401/a3f89e18-9e9e-4c9a-92c4-8f4d8c3e4e5a/600x900" alt="На солнце" style="object-position: top;">
+                            <div class="project-play">
+                                <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">На солнце, вдоль рядов кукурузы (2023)</div>
+                            <div class="project-channel">Сарик Андреасян</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://disk.yandex.ru/i/g0yoKhYIAemGzg" target="_blank" class="project-link">
+                    <div class="project-card fade-in">
+                        <div class="project-thumb">
+                            <img src="https://img.youtube.com/vi/7tCDn5eOgi8/maxresdefault.jpg" alt="Королевство полной луны">
+                            <div class="project-play">
+                                <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Королевство полной луны (2012)</div>
+                            <div class="project-channel">Уэс Андерсон — трейлер в стиле хоррор</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTube / Vlogs -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">YOUTUBE & ВЛОГИ</h2>
+                <p class="section-subtitle">Авторский контент и коллаборации</p>
+            </div>
+            <div class="projects-grid">
+                <a href="https://www.youtube.com/watch?v=J14nC0KEwno" target="_blank" class="project-link">
+                    <div class="project-card fade-in">
+                        <div class="project-thumb">
+                            <img src="https://img.youtube.com/vi/J14nC0KEwno/maxresdefault.jpg" alt="Стрекаловский">
+                            <div class="project-play">
+                                <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Канал Стрекаловский</div>
+                            <div class="project-channel">YouTube</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=7xSjVpFnvOU" target="_blank" class="project-link">
+                    <div class="project-card fade-in">
+                        <div class="project-thumb">
+                            <img src="https://img.youtube.com/vi/7xSjVpFnvOU/maxresdefault.jpg" alt="Димас из Батайска">
+                            <div class="project-play">
+                                <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Димас из Батайска</div>
+                            <div class="project-channel">YouTube</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=h5MffodKlNE" target="_blank" class="project-link">
+                    <div class="project-card fade-in">
+                        <div class="project-thumb">
+                            <img src="https://img.youtube.com/vi/h5MffodKlNE/maxresdefault.jpg" alt="Мой канал">
+                            <div class="project-play">
+                                <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Авторский канал</div>
+                            <div class="project-channel">Actual Culture</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shorts & Reels -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">SHORTS & REELS</h2>
+                <p class="section-subtitle">Короткий формат</p>
+            </div>
+            <div class="projects-list">
+                <a href="https://www.youtube.com/shorts/UyLR3V_iDT0" target="_blank" class="project-list-item">
+                    <div class="icon">
+                        <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <span class="text">Shorts #1</span>
+                </a>
+                <a href="https://www.youtube.com/shorts/hoBueR8OCW8" target="_blank" class="project-list-item">
+                    <div class="icon">
+                        <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <span class="text">Shorts #2</span>
+                </a>
+                <a href="https://www.youtube.com/shorts/wkyPCYAzA14" target="_blank" class="project-list-item">
+                    <div class="icon">
+                        <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <span class="text">Shorts #3</span>
+                </a>
+                <a href="https://www.youtube.com/shorts/skXVuYY7Q6I" target="_blank" class="project-list-item">
+                    <div class="icon">
+                        <svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <span class="text">Shorts #4</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Максим Ефремов. Постпродакшн & Монтаж</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
